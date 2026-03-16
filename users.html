@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة المستخدمين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D2137;--blue:#1B3A6B;--mid:#2E6DA4;
+  --gold:#C8A44A;--white:#FAFAF8;--smoke:#F0EDE8;
+  --ink:#1A1A2E;--muted:#6B7A8D;--border:#E4E0DA;
+  --green:#0F6E56;--green-lt:#E1F5EE;
+  --red:#8B2020;--red-lt:#FCEBEB;
+  --orange:#8B5A00;--orange-lt:#FAEEDA;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--smoke);color:var(--ink);min-height:100vh}
+.topbar{
+  background:var(--blue);padding:12px 20px;
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.2);
+}
+.back-btn{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(255,255,255,.1);border:none;
+  color:#fff;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+}
+.back-btn:hover{background:rgba(255,255,255,.2)}
+.topbar-title{color:#fff;font-size:15px;font-weight:700;flex:1}
+.topbar-sub{color:rgba(255,255,255,.6);font-size:11px}
+.btn{padding:7px 16px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--ink);font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--smoke)}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-primary:hover{background:#153060}
+.btn-danger{border-color:var(--red-lt);color:var(--red)}
+.btn-danger:hover{background:var(--red-lt)}
+.btn-sm{padding:5px 12px;font-size:11px}
+
+.main{max-width:900px;margin:0 auto;padding:20px 16px}
+
+/* STATS */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--border);text-align:center}
+.kpi-num{font-size:26px;font-weight:900}
+.kpi-lbl{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* CARD */
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--border);overflow:hidden;margin-bottom:14px}
+.card-head{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.card-title{font-size:13px;font-weight:700;color:var(--blue);flex:1}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{padding:8px 12px;text-align:right;font-size:11px;font-weight:600;color:var(--muted);background:var(--smoke);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#F8F7F4}
+
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px}
+.pill-admin{background:#E6F1FB;color:#0C447C}
+.pill-hakem{background:var(--green-lt);color:var(--green)}
+.pill-on{background:var(--green-lt);color:var(--green)}
+.pill-off{background:#f3f3f3;color:var(--muted)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;width:min(480px,100%);padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal-title{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.field input,.field select{
+  width:100%;padding:9px 12px;border:1.5px solid var(--border);
+  border-radius:8px;font-family:'Cairo',sans-serif;font-size:13px;
+  color:var(--ink);background:#fff;outline:none;direction:rtl;
+}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{margin-top:10px;padding:8px 12px;border-radius:8px;font-size:12px;text-align:center;display:none}
+.msg.ok{background:var(--green-lt);color:var(--green);display:block}
+.msg.err{background:var(--red-lt);color:var(--red);display:block}
+
+/* WARNING BOX */
+.warn-box{
+  background:var(--orange-lt);border:1px solid #d4a017;
+  border-radius:10px;padding:12px 16px;margin-bottom:16px;
+  font-size:12px;color:var(--orange);line-height:1.7;
+}
+.warn-box strong{color:#7a4800}
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<script>const __u = requireLogin('admin');</script>
+
+<div class="topbar">
+  <a href="admin.html" class="back-btn">←</a>
+  <div style="flex:1">
+    <div class="topbar-title">إدارة المستخدمين والصلاحيات</div>
+    <div class="topbar-sub">محافظة المفرق — لوحة التحكم</div>
+  </div>
+  <button class="btn btn-primary" onclick="openAdd()">+ مستخدم جديد</button>
+  <button onclick="logout()" style="background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.7);padding:6px 12px;border-radius:8px;font-family:Cairo,sans-serif;font-size:12px;cursor:pointer">خروج</button>
+</div>
+
+<div class="main">
+
+  <div class="warn-box">
+    <strong>⚠ مهم — قبل مشاركة النظام:</strong><br>
+    غيّر كلمات المرور الافتراضية فوراً. اضغط "تعديل" بجانب كل مستخدم وغيّر كلمة المرور لشيء تختاره أنت وتبلّغه للحاكم بشكل خاص.
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-num" style="color:var(--blue)" id="k-total">0</div><div class="kpi-lbl">إجمالي المستخدمين</div></div>
+    <div class="kpi"><div class="kpi-num" style="color:var(--green)" id="k-active">0</div><div class="kpi-lbl">نشطون</div></div>
+    <div class="kpi"><div class="kpi-num" style="color:var(--muted)" id="k-off">0</div><div class="kpi-lbl">موقوفون</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">قائمة المستخدمين</div>
+      <input type="text" id="srch" placeholder="ابحث..." oninput="renderTable()" style="padding:6px 10px;border:1px solid var(--border);border-radius:7px;font-family:Cairo,sans-serif;font-size:12px;width:160px;outline:none">
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>الاسم الكامل</th><th>اسم المستخدم</th>
+          <th>كلمة المرور</th><th>اللواء / القضاء</th>
+          <th>الدور</th><th>الحالة</th><th>إجراءات</th>
+        </tr></thead>
+        <tbody id="users-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="bgClose(event)">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="modal-title-txt">مستخدم جديد</span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label>الاسم الكامل *</label>
+        <input type="text" id="m-name" placeholder="اسم الحاكم الإداري">
+      </div>
+      <div class="field">
+        <label>اسم المستخدم *</label>
+        <input type="text" id="m-uname" placeholder="بالإنجليزي بدون مسافات">
+      </div>
+      <div class="field">
+        <label>كلمة المرور *</label>
+        <input type="text" id="m-pass" placeholder="اختر كلمة مرور قوية">
+      </div>
+      <div class="field">
+        <label>الدور</label>
+        <select id="m-role" onchange="toggleLiwa()">
+          <option value="hakem">حاكم إداري</option>
+          <option value="admin">مدير (محافظة)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" id="liwa-field">
+      <label>اللواء / القضاء *</label>
+      <select id="m-liwa"></select>
+    </div>
+    <div class="field">
+      <label>الحالة</label>
+      <select id="m-active">
+        <option value="true">نشط ✓</option>
+        <option value="false">موقوف ✗</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-primary" onclick="saveUser()">حفظ</button>
+      <button class="btn" onclick="closeModal()">إلغاء</button>
+    </div>
+    <div class="msg" id="modal-msg"></div>
+  </div>
+</div>
+
+<script>
+let editIndex = null;
+
+function renderTable() {
+  const users = loadUsers();
+  const q = (document.getElementById('srch').value||'').toLowerCase();
+  const filtered = users.filter(u => !q || u.name.toLowerCase().includes(q) || u.username.toLowerCase().includes(q));
+
+  document.getElementById('k-total').textContent  = users.length;
+  document.getElementById('k-active').textContent = users.filter(u=>u.active).length;
+  document.getElementById('k-off').textContent    = users.filter(u=>!u.active).length;
+
+  document.getElementById('users-tbody').innerHTML = filtered.map((u,i)=>{
+    const realIdx = users.indexOf(u);
+    const isAdmin = u.role==='admin';
+    return `<tr>
+      <td style="color:var(--muted);font-size:11px">${realIdx+1}</td>
+      <td style="font-weight:600">${u.name}</td>
+      <td><code style="background:var(--smoke);padding:2px 6px;border-radius:4px;font-size:11px">${u.username}</code></td>
+      <td>
+        <span id="pw-${realIdx}" style="font-family:monospace;font-size:11px;filter:blur(4px);cursor:pointer" onclick="togglePW(${realIdx})">${u.password}</span>
+        <button onclick="togglePW(${realIdx})" style="background:none;border:none;cursor:pointer;font-size:10px;color:var(--muted);margin-right:4px">👁</button>
+      </td>
+      <td style="font-size:11px;color:var(--muted);max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${u.liwa||'—'}</td>
+      <td><span class="pill ${isAdmin?'pill-admin':'pill-hakem'}">${isAdmin?'مدير':'حاكم'}</span></td>
+      <td><span class="pill ${u.active?'pill-on':'pill-off'}">${u.active?'نشط':'موقوف'}</span></td>
+      <td style="display:flex;gap:5px">
+        <button class="btn btn-sm" onclick="openEdit(${realIdx})">تعديل</button>
+        <button class="btn btn-sm" onclick="toggleActive(${realIdx})">${u.active?'إيقاف':'تفعيل'}</button>
+        <button class="btn btn-sm btn-danger" onclick="delUser(${realIdx})">حذف</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function togglePW(idx) {
+  const el = document.getElementById('pw-'+idx);
+  if(el) el.style.filter = el.style.filter==='none'?'blur(4px)':'none';
+}
+
+function populateLiwaSelect() {
+  const cfg = loadCFG();
+  const sel = document.getElementById('m-liwa');
+  sel.innerHTML = '<option value="">اختر...</option>' +
+    cfg.liwaList.map(l=>`<option value="${l}">${l}</option>`).join('');
+}
+
+function toggleLiwa() {
+  const role = document.getElementById('m-role').value;
+  document.getElementById('liwa-field').style.display = role==='admin' ? 'none' : '';
+}
+
+function openAdd() {
+  editIndex = null;
+  document.getElementById('modal-title-txt').textContent = 'إضافة مستخدم جديد';
+  ['m-name','m-uname','m-pass'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('m-role').value='hakem';
+  document.getElementById('m-active').value='true';
+  populateLiwaSelect();
+  toggleLiwa();
+  document.getElementById('modal-msg').className='msg';
+  document.getElementById('modal-bg').classList.add('show');
+}
+
+function openEdit(idx) {
+  editIndex = idx;
+  const u = loadUsers()[idx];
+  document.getElementById('modal-title-txt').textContent = 'تعديل: '+u.name;
+  document.getElementById('m-name').value  = u.name;
+  document.getElementById('m-uname').value = u.username;
+  document.getElementById('m-pass').value  = u.password;
+  document.getElementById('m-role').value  = u.role;
+  document.getElementById('m-active').value= String(u.active);
+  populateLiwaSelect();
+  document.getElementById('m-liwa').value  = u.liwa||'';
+  toggleLiwa();
+  document.getElementById('modal-msg').className='msg';
+  document.getElementById('modal-bg').classList.add('show');
+}
+
+function saveUser() {
+  const name   = document.getElementById('m-name').value.trim();
+  const uname  = document.getElementById('m-uname').value.trim().toLowerCase().replace(/\s/g,'');
+  const pass   = document.getElementById('m-pass').value.trim();
+  const role   = document.getElementById('m-role').value;
+  const active = document.getElementById('m-active').value === 'true';
+  const liwa   = role==='admin' ? '' : document.getElementById('m-liwa').value;
+  const msg    = document.getElementById('modal-msg');
+
+  if(!name||!uname||!pass){ msg.textContent='يرجى ملء جميع الحقول المطلوبة'; msg.className='msg err'; return; }
+  if(role==='hakem'&&!liwa){ msg.textContent='يرجى اختيار اللواء / القضاء'; msg.className='msg err'; return; }
+
+  const users = loadUsers();
+  // التحقق من تكرار اسم المستخدم
+  const dupIdx = users.findIndex(u=>u.username===uname);
+  if(dupIdx>=0 && dupIdx!==editIndex){ msg.textContent='اسم المستخدم مستخدم بالفعل'; msg.className='msg err'; return; }
+
+  const userData = {username:uname, password:pass, name, role, liwa, active};
+  if(editIndex !== null) {
+    users[editIndex] = userData;
+  } else {
+    users.push(userData);
+  }
+  saveUsers(users);
+  msg.textContent = editIndex!==null ? '✓ تم التعديل بنجاح' : '✓ تم إضافة المستخدم';
+  msg.className='msg ok';
+  setTimeout(()=>{ closeModal(); renderTable(); }, 800);
+}
+
+function toggleActive(idx) {
+  const users = loadUsers();
+  users[idx].active = !users[idx].active;
+  saveUsers(users);
+  renderTable();
+}
+
+function delUser(idx) {
+  const users = loadUsers();
+  if(users[idx].role==='admin' && users.filter(u=>u.role==='admin'&&u.active).length<=1){
+    alert('لا يمكن حذف آخر مدير في النظام'); return;
+  }
+  if(!confirm(`هل أنت متأكد من حذف المستخدم "${users[idx].name}"؟`)) return;
+  users.splice(idx,1);
+  saveUsers(users);
+  renderTable();
+}
+
+function closeModal()  { document.getElementById('modal-bg').classList.remove('show'); }
+function bgClose(e)    { if(e.target===document.getElementById('modal-bg')) closeModal(); }
+
+renderTable();
+</script>
+</body>
+</html>

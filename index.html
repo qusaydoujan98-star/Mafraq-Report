@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام التقارير الأسبوعية — محافظة المفرق</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #0D2137;
+  --blue:    #1B3A6B;
+  --mid:     #2E6DA4;
+  --gold:    #C8A44A;
+  --gold-lt: #F5E6C0;
+  --white:   #FAFAF8;
+  --smoke:   #F0EDE8;
+  --ink:     #1A1A2E;
+  --muted:   #6B7A8D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Cairo',sans-serif}
+body{
+  background: var(--navy);
+  display:flex; align-items:center; justify-content:center;
+  min-height:100vh;
+  overflow:hidden;
+  position:relative;
+}
+
+/* geometric background */
+body::before{
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(43,103,160,.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(200,164,74,.1) 0%, transparent 50%);
+  pointer-events:none;
+}
+.grid-lines{
+  position:fixed; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(200,164,74,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,164,74,.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.card{
+  position:relative; z-index:10;
+  background: rgba(13,33,55,.85);
+  border: 1px solid rgba(200,164,74,.25);
+  border-radius: 20px;
+  padding: 52px 48px 44px;
+  width: min(480px, 94vw);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 32px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(200,164,74,.08);
+  animation: rise .7s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.emblem{
+  text-align:center; margin-bottom:32px;
+}
+.emblem-line{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  margin-bottom:6px;
+}
+.emblem-divider{
+  flex:1; max-width:60px;
+  height:1px; background:linear-gradient(90deg,transparent,rgba(200,164,74,.5),transparent);
+}
+.emblem-title{
+  font-family:'Amiri',serif;
+  font-size:13px; color:var(--gold); letter-spacing:.06em;
+}
+.main-title{
+  font-family:'Cairo',sans-serif;
+  font-size:26px; font-weight:900; color:var(--white);
+  line-height:1.3; margin-bottom:4px; text-align:center;
+}
+.main-sub{
+  font-size:13px; color:rgba(200,164,74,.8);
+  text-align:center; margin-bottom:36px;
+}
+
+.role-label{
+  font-size:11px; font-weight:600; color:var(--muted);
+  letter-spacing:.1em; margin-bottom:12px;
+  text-transform:uppercase;
+}
+.role-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.role-btn{
+  display:flex; align-items:center; gap:16px;
+  padding:16px 20px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  cursor:pointer;
+  transition: all .2s;
+  text-decoration:none;
+  color:var(--white);
+}
+.role-btn:hover{
+  background: rgba(200,164,74,.12);
+  border-color: rgba(200,164,74,.4);
+  transform:translateX(-3px);
+}
+.role-icon{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.role-icon.admin{ background:rgba(200,164,74,.15);border:1px solid rgba(200,164,74,.3);}
+.role-icon.hakem{ background:rgba(46,109,164,.25);border:1px solid rgba(46,109,164,.4);}
+.role-text-title{font-size:14px;font-weight:700;margin-bottom:2px}
+.role-text-sub{font-size:12px;color:var(--muted)}
+.arrow{margin-right:auto;color:var(--gold);font-size:18px;opacity:.6}
+.role-btn:hover .arrow{opacity:1}
+
+.footer{
+  text-align:center; font-size:11px; color:rgba(255,255,255,.2);
+  border-top:1px solid rgba(255,255,255,.06); padding-top:20px;
+}
+</style>
+</head>
+<body>
+<div class="grid-lines"></div>
+<div class="card">
+  <div class="emblem">
+    <div class="emblem-line">
+      <div class="emblem-divider"></div>
+      <span class="emblem-title">المملكة الأردنية الهاشمية</span>
+      <div class="emblem-divider"></div>
+    </div>
+    <div class="emblem-line">
+      <div class="emblem-divider"></div>
+      <span class="emblem-title">وزارة الداخلية — محافظة المفرق</span>
+      <div class="emblem-divider"></div>
+    </div>
+  </div>
+
+  <div class="main-title">نظام التقارير الأسبوعية</div>
+  <div class="main-sub">اختر طريقة الدخول</div>
+
+  <div class="role-label">الدخول إلى النظام</div>
+  <div class="role-grid">
+    <a href="admin.html" class="role-btn">
+      <div class="role-icon admin">🏛️</div>
+      <div>
+        <div class="role-text-title">لوحة التحكم — المحافظة</div>
+        <div class="role-text-sub">عرض كل التقارير · توليد التقرير الموحد · المتابعة</div>
+      </div>
+      <div class="arrow">←</div>
+    </a>
+    <a href="form.html" class="role-btn">
+      <div class="role-icon hakem">📝</div>
+      <div>
+        <div class="role-text-title">نموذج الحاكم الإداري</div>
+        <div class="role-text-sub">إدخال التقرير الأسبوعي · من الهاتف أو الحاسوب</div>
+      </div>
+      <div class="arrow">←</div>
+    </a>
+  </div>
+
+  <div class="footer">نظام التقارير الأسبوعية · محافظة المفرق · 2025</div>
+</div>
+</body>
+</html>
