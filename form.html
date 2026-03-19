@@ -4,423 +4,265 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نموذج التقرير الأسبوعي</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0D2137; --blue:#1B3A6B; --mid:#2E6DA4;
-  --gold:#C8A44A; --gold-lt:#F5E6C0;
-  --white:#FAFAF8; --smoke:#F4F1EC;
-  --ink:#1A1A2E; --muted:#6B7A8D;
-  --green:#0F6E56; --green-lt:#E1F5EE;
-  --red:#8B2020; --red-lt:#FCEBEB;
-  --orange:#8B5A00; --orange-lt:#FAEEDA;
-  --radius:14px; --radius-sm:8px;
+  --blue:#1B3A6B;--gold:#C8A44A;--white:#FAFAF8;--smoke:#F4F1EC;
+  --ink:#1A1A2E;--muted:#6B7A8D;--green:#0F6E56;--green-lt:#E1F5EE;
+  --red:#8B2020;--red-lt:#FCEBEB;--orange:#8B5A00;--orange-lt:#FAEEDA;
+  --r:14px;--rs:8px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Cairo',sans-serif;background:var(--smoke);color:var(--ink);min-height:100vh}
-
-/* TOP BAR */
-.topbar{
-  background:var(--blue);
-  padding:14px 20px;
-  display:flex; align-items:center; gap:12px;
-  position:sticky; top:0; z-index:100;
-  box-shadow:0 2px 12px rgba(0,0,0,.2);
-}
-.back-btn{
-  width:34px;height:34px;border-radius:8px;
-  background:rgba(255,255,255,.1); border:none;
-  color:#fff;font-size:18px; cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  text-decoration:none; flex-shrink:0;
-}
-.back-btn:hover{background:rgba(255,255,255,.2)}
-.topbar-title{color:#fff;font-size:15px;font-weight:700;flex:1}
-.topbar-sub{color:rgba(255,255,255,.6);font-size:11px}
-.step-indicator{
-  display:flex;gap:5px;align-items:center;
-}
-.step-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}
-.step-dot.on{background:var(--gold);width:18px;border-radius:3px}
-
-/* PROGRESS BAR */
-.progress-bar-wrap{height:3px;background:rgba(255,255,255,.15)}
-.progress-bar{height:100%;background:var(--gold);transition:width .4s}
-
-/* MAIN */
-.main{max-width:680px;margin:0 auto;padding:20px 16px 80px}
-
-/* SECTIONS */
-.section{
-  background:#fff; border-radius:var(--radius);
-  padding:20px; margin-bottom:14px;
-  box-shadow:0 1px 4px rgba(0,0,0,.06);
-  border:1px solid rgba(0,0,0,.06);
-}
-.section-title{
-  font-size:13px;font-weight:700;color:var(--blue);
-  display:flex;align-items:center;gap:8px;
-  margin-bottom:16px; padding-bottom:10px;
-  border-bottom:1px solid var(--smoke);
-}
-.section-title .icon{
-  width:28px;height:28px;border-radius:7px;
-  background:var(--blue);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:14px;
-}
-
-/* FORM FIELDS */
-.field{margin-bottom:14px}
-.field label{
-  display:block;font-size:12px;font-weight:600;
-  color:var(--muted);margin-bottom:6px;
-}
-.field label .req{color:#c0392b;margin-right:2px}
-input,select,textarea{
-  width:100%; padding:11px 14px;
-  border:1.5px solid #E0DDD8;
-  border-radius:var(--radius-sm);
-  font-family:'Cairo',sans-serif;
-  font-size:13px; color:var(--ink);
-  background:#fff;
-  transition:border-color .2s, box-shadow .2s;
-  outline:none; direction:rtl;
-  -webkit-appearance:none;
-}
-input:focus,select:focus,textarea:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(27,58,107,.1);
-}
-select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7A8D' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-left:36px}
-textarea{resize:vertical;min-height:72px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:420px){.grid2{grid-template-columns:1fr}}
-
-/* ENTRY CARDS */
-.entries-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-.entry-card{
-  border:1.5px solid #E8E4DE; border-radius:12px;
-  background:var(--smoke); padding:14px;
-  position:relative; transition:border-color .2s;
-}
-.entry-card:focus-within{border-color:var(--blue)}
-.entry-num{
-  position:absolute; top:12px; left:12px;
-  width:22px;height:22px;border-radius:6px;
-  background:var(--blue);color:#fff;
-  font-size:11px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
-}
-.entry-del{
-  position:absolute;top:10px;right:10px;
-  width:26px;height:26px;border-radius:6px;
-  background:rgba(139,32,32,.08);border:none;
-  color:var(--red);font-size:16px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  line-height:1;
-}
-.entry-del:hover{background:rgba(139,32,32,.15)}
-.entry-body{padding:0 4px}
-.entry-field{margin-bottom:10px}
-.entry-field:last-child{margin-bottom:0}
-.entry-field label{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
-.entry-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:400px){.entry-row{grid-template-columns:1fr}}
-
-.add-entry-btn{
-  width:100%; padding:12px;
-  border:1.5px dashed #C8C4BE; border-radius:10px;
-  background:transparent; cursor:pointer;
-  font-family:'Cairo',sans-serif;
-  font-size:13px; font-weight:600; color:var(--muted);
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  transition:all .2s;
-}
-.add-entry-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(27,58,107,.04)}
-
-/* BADGES */
-.badge{
-  display:inline-block;font-size:10px;padding:2px 8px;
-  border-radius:20px;font-weight:600;
-}
-.badge-high{background:var(--red-lt);color:var(--red)}
-.badge-mid{background:var(--orange-lt);color:var(--orange)}
-.badge-low{background:var(--green-lt);color:var(--green)}
-
-/* SUBMIT */
-.submit-area{
-  position:fixed; bottom:0; left:0; right:0; z-index:100;
-  padding:14px 16px;
-  background:rgba(244,241,236,.95);
-  backdrop-filter:blur(10px);
-  border-top:1px solid #E0DDD8;
-}
-.submit-btn{
-  width:100%; max-width:680px;
-  margin:0 auto; display:block;
-  padding:15px;
-  background:var(--blue); color:#fff;
-  border:none; border-radius:12px;
-  font-family:'Cairo',sans-serif;
-  font-size:15px;font-weight:700;
-  cursor:pointer; transition:all .2s;
-  box-shadow:0 4px 14px rgba(27,58,107,.35);
-}
-.submit-btn:hover{background:#153060;transform:translateY(-1px)}
-.submit-btn:active{transform:translateY(0)}
-
-/* SUCCESS SCREEN */
-.success-screen{
-  display:none; position:fixed; inset:0;
-  background:rgba(13,33,55,.96);
-  z-index:999; align-items:center; justify-content:center;
-  flex-direction:column; gap:20px;
-}
-.success-screen.show{display:flex}
-.success-icon{
-  width:80px;height:80px;border-radius:50%;
-  background:var(--green); display:flex;
-  align-items:center;justify-content:center;
-  font-size:36px;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both;
-}
-@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
-.success-title{color:#fff;font-size:22px;font-weight:700}
-.success-sub{color:rgba(255,255,255,.6);font-size:14px;text-align:center;padding:0 32px;line-height:1.8}
-.success-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn-outline{
-  padding:11px 24px;border-radius:10px;
-  border:1.5px solid rgba(255,255,255,.25);
-  background:transparent;color:#fff;
-  font-family:'Cairo',sans-serif;font-size:13px;
-  cursor:pointer;font-weight:600;
-  text-decoration:none;display:inline-block;
-}
-.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.topbar{background:var(--blue);padding:12px 18px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.topbar-title{color:#fff;font-size:14px;font-weight:700;flex:1}
+.topbar-sub{color:rgba(255,255,255,.55);font-size:11px}
+.ubadge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);border-radius:7px;padding:5px 11px;font-size:11px;color:rgba(255,255,255,.9);white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.out-btn{background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.8);padding:6px 13px;border-radius:7px;font-family:'Cairo',sans-serif;font-size:12px;cursor:pointer}
+.out-btn:hover{background:rgba(255,255,255,.2)}
+.prog-wrap{height:3px;background:rgba(255,255,255,.15)}
+.prog{height:100%;background:var(--gold);transition:width .4s}
+.main{max-width:680px;margin:0 auto;padding:18px 14px 100px}
+.sec{background:#fff;border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.05)}
+.sec-title{font-size:13px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--smoke)}
+.ico{width:27px;height:27px;border-radius:7px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.req{color:#c0392b;margin-right:2px}
+input,select,textarea{width:100%;padding:10px 13px;border:1.5px solid #E0DDD8;border-radius:var(--rs);font-family:'Cairo',sans-serif;font-size:13px;color:var(--ink);background:#fff;transition:.2s;outline:none;direction:rtl;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,58,107,.1)}
+input:disabled,select:disabled{background:#f5f5f5;color:var(--muted);cursor:not-allowed}
+select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7A8D' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;padding-left:32px}
+textarea{resize:vertical;min-height:68px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:420px){.g2{grid-template-columns:1fr}}
+.entries{display:flex;flex-direction:column;gap:9px;margin-bottom:11px}
+.ecard{border:1.5px solid #E8E4DE;border-radius:11px;background:var(--smoke);padding:13px;position:relative}
+.ecard:focus-within{border-color:var(--blue)}
+.enum{position:absolute;top:11px;left:11px;width:21px;height:21px;border-radius:6px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.edel{position:absolute;top:9px;right:9px;width:25px;height:25px;border-radius:6px;background:rgba(139,32,32,.08);border:none;color:var(--red);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.edel:hover{background:rgba(139,32,32,.18)}
+.ebody{padding-top:4px}
+.efld{margin-bottom:9px}
+.efld:last-child{margin-bottom:0}
+.efld label{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.erow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:400px){.erow{grid-template-columns:1fr}}
+.add-btn{width:100%;padding:11px;border:1.5px dashed #C8C4BE;border-radius:10px;background:transparent;cursor:pointer;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:7px;transition:.2s}
+.add-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(27,58,107,.04)}
+.sub-area{position:fixed;bottom:0;left:0;right:0;z-index:100;padding:13px 15px;background:rgba(244,241,236,.96);backdrop-filter:blur(10px);border-top:1px solid #E0DDD8}
+.sub-btn{width:100%;max-width:680px;margin:0 auto;display:block;padding:14px;background:var(--blue);color:#fff;border:none;border-radius:11px;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 4px 14px rgba(27,58,107,.3)}
+.sub-btn:hover{background:#153060}
+.ok-screen{display:none;position:fixed;inset:0;background:rgba(13,33,55,.96);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:20px}
+.ok-screen.show{display:flex}
+.ok-ico{width:76px;height:76px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:34px;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.ok-title{color:#fff;font-size:21px;font-weight:700}
+.ok-sub{color:rgba(255,255,255,.6);font-size:13px;text-align:center;line-height:1.8}
+.ok-btns{display:flex;gap:11px;flex-wrap:wrap;justify-content:center}
+.obtn{padding:10px 22px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-family:'Cairo',sans-serif;font-size:13px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
+.obtn-g{background:var(--gold);border-color:var(--gold);color:#0D2137}
 </style>
 </head>
 <body>
 <script src="data.js"></script>
 <script>
-const __user = requireLogin("hakem");
-if(__user){
-  document.addEventListener("DOMContentLoaded",function(){
-    // اسم الحاكم ولواءه من الجلسة
-    if(__user.name) document.getElementById("f-hakem").value = __user.name;
-    if(__user.liwa){
-      const sel = document.getElementById("f-liwa");
-      if([...sel.options].some(o=>o.value===__user.liwa)) sel.value=__user.liwa;
-    }
-  });
-}
+var __me = requireLogin('hakem');
 </script>
 
 <div class="topbar">
-  <a href="index.html" class="back-btn">←</a>
   <div style="flex:1">
     <div class="topbar-title">نموذج التقرير الأسبوعي</div>
-    <div class="topbar-sub">محافظة المفرق — وزارة الداخلية</div>
+    <div class="topbar-sub">محافظة المفرق</div>
   </div>
-  <button onclick="logout()" style="background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.7);padding:6px 12px;border-radius:8px;font-family:Cairo,sans-serif;font-size:12px;cursor:pointer;">خروج</button>
-  <div style="display:none">
-  </div>
-  <div class="step-indicator" id="steps"></div>
+  <div class="ubadge" id="ubadge"></div>
+  <button class="out-btn" onclick="logout()">خروج</button>
 </div>
-<div class="progress-bar-wrap"><div class="progress-bar" id="prog" style="width:30%"></div></div>
+<div class="prog-wrap"><div class="prog" id="prog" style="width:20%"></div></div>
 
 <div class="main">
-
-  <!-- SECTION 1: معلومات أساسية -->
-  <div class="section">
-    <div class="section-title"><div class="icon">📋</div> المعلومات الأساسية</div>
-    <div class="grid2">
-      <div class="field">
+  <div class="sec">
+    <div class="sec-title"><div class="ico">📋</div>المعلومات الأساسية</div>
+    <div class="g2">
+      <div class="fld">
         <label>اللواء / القضاء <span class="req">*</span></label>
-        <select id="f-liwa" onchange="onFieldChange()"><option value="">اختر...</option></select>
+        <select id="f-liwa" onchange="onChg()"><option value="">اختر...</option></select>
       </div>
-      <div class="field">
+      <div class="fld">
         <label>الحاكم الإداري <span class="req">*</span></label>
-        <input type="text" id="f-hakem" placeholder="الاسم الكامل" oninput="onFieldChange()">
+        <input type="text" id="f-hakem" placeholder="الاسم الكامل" oninput="onChg()">
       </div>
-      <div class="field">
+      <div class="fld">
         <label>رقم الأسبوع <span class="req">*</span></label>
-        <select id="f-week" onchange="onFieldChange()"><option value="">اختر...</option></select>
+        <select id="f-week" onchange="onChg()"><option value="">اختر...</option></select>
       </div>
-      <div class="field">
+      <div class="fld">
         <label>الفترة الزمنية</label>
-        <input type="text" id="f-period" placeholder="مثال: 2–8 نوفمبر 2025" oninput="onFieldChange()">
+        <input type="text" id="f-period" placeholder="مثال: 2–8 نوفمبر 2025">
       </div>
     </div>
   </div>
 
-  <!-- SECTION 2: بنود التقرير -->
-  <div class="section">
-    <div class="section-title"><div class="icon">📝</div> بنود الأحوال والأحداث والإجراءات</div>
-    <div class="entries-list" id="entries-list"></div>
-    <button class="add-entry-btn" onclick="addEntry()">＋ إضافة بند جديد</button>
+  <div class="sec">
+    <div class="sec-title"><div class="ico">📝</div>بنود الأحوال والأحداث والإجراءات</div>
+    <div class="entries" id="entries"></div>
+    <button class="add-btn" onclick="addEntry()">＋ إضافة بند جديد</button>
   </div>
 
-  <!-- SECTION 3: ملاحظات -->
-  <div class="section">
-    <div class="section-title"><div class="icon">💬</div> ملاحظات إضافية</div>
-    <div class="field">
-      <label>ملاحظات (اختياري)</label>
-      <textarea id="f-notes" placeholder="أي معلومات إضافية تريد إضافتها..."></textarea>
-    </div>
+  <div class="sec">
+    <div class="sec-title"><div class="ico">💬</div>ملاحظات إضافية</div>
+    <textarea id="f-notes" placeholder="أي معلومات إضافية (اختياري)..."></textarea>
   </div>
-
 </div>
 
-<div class="submit-area">
-  <button class="submit-btn" onclick="submitForm()">إرسال التقرير ✓</button>
+<div class="sub-area">
+  <button class="sub-btn" onclick="submitForm()">إرسال التقرير ✓</button>
 </div>
 
-<!-- Success overlay -->
-<div class="success-screen" id="success">
-  <div class="success-icon">✓</div>
-  <div class="success-title">تم إرسال التقرير بنجاح</div>
-  <div class="success-sub" id="success-msg"></div>
-  <div class="success-actions">
-    <button class="btn-outline" onclick="resetForm()">إرسال تقرير جديد</button>
-    <a href="index.html" class="btn-outline btn-gold">العودة للرئيسية</a>
+<div class="ok-screen" id="ok">
+  <div class="ok-ico">✓</div>
+  <div class="ok-title">تم الإرسال بنجاح</div>
+  <div class="ok-sub" id="ok-msg"></div>
+  <div class="ok-btns">
+    <button class="obtn" onclick="resetForm()">إرسال تقرير جديد</button>
+    <button class="obtn obtn-g" onclick="logout()">خروج</button>
   </div>
 </div>
 
 <script>
-seedIfEmpty();
+// ── تهيئة ────────────────────────────────────────────────────────
+var cfg = loadCFG();
+var ec  = 0;
 
-const cfg = loadCFG();
+// عرض اسم المستخدم
+if(__me) document.getElementById('ubadge').textContent = __me.name || __me.username;
 
-// populate lists
-const liwaSelect = document.getElementById('f-liwa');
-cfg.liwaList.forEach(l=>{
-  const o = document.createElement('option');
+// ملء قائمة الألواء
+var ls = document.getElementById('f-liwa');
+cfg.liwaList.forEach(function(l){
+  var o = document.createElement('option');
   o.value = o.textContent = l;
-  liwaSelect.appendChild(o);
+  ls.appendChild(o);
 });
-
-const weekSelect = document.getElementById('f-week');
-for(let i=1;i<=52;i++){
-  const o=document.createElement('option');
-  o.value=o.textContent=`الأسبوع ${i}`;
-  weekSelect.appendChild(o);
-}
-// default to current week
-weekSelect.value = `الأسبوع ${getCurrentWeek()}`;
-
-function getCurrentWeek(){
-  const d=new Date();
-  const start=new Date(d.getFullYear(),0,1);
-  return Math.ceil(((d-start)/86400000+start.getDay()+1)/7);
+// تعيين لواء الحاكم تلقائياً وتعطيله
+if(__me && __me.liwa) {
+  ls.value = __me.liwa;
+  ls.disabled = true;
 }
 
-let entryCount = 0;
-const topicOptions = cfg.topicList.map(t=>`<option value="${t}">${t}</option>`).join('');
+// ملء قائمة الأسابيع
+var ws = document.getElementById('f-week');
+for(var i=1; i<=52; i++){
+  var o = document.createElement('option');
+  o.value = o.textContent = 'الأسبوع ' + i;
+  ws.appendChild(o);
+}
+ws.value = 'الأسبوع ' + getWeekNum();
 
-function addEntry(data={}){
-  entryCount++;
-  const n = entryCount;
-  const id = `entry-${n}`;
-  const div = document.createElement('div');
-  div.className='entry-card'; div.id=id;
-  div.innerHTML=`
-    <div class="entry-num">${n}</div>
-    <button class="entry-del" onclick="removeEntry('${id}','${n}')" title="حذف">×</button>
-    <div class="entry-body" style="padding-top:8px">
-      <div class="entry-field">
-        <label>الموضوع</label>
-        <select class="e-topic">${topicOptions}</select>
-      </div>
-      <div class="entry-field">
-        <label>الحالة / الحدث <span class="req">*</span></label>
-        <textarea class="e-event" rows="2" placeholder="اكتب الحالة أو الحدث..."></textarea>
-      </div>
-      <div class="entry-field">
-        <label>الإجراء المتخذ <span class="req">*</span></label>
-        <textarea class="e-action" rows="2" placeholder="اكتب الإجراء المتخذ..."></textarea>
-      </div>
-      <div class="entry-row">
-        <div class="entry-field">
-          <label>الأولوية</label>
-          <select class="e-priority">
-            <option value="عادية">عادية</option>
-            <option value="متوسطة" selected>متوسطة</option>
-            <option value="عالية">عالية</option>
-          </select>
-        </div>
-        <div class="entry-field">
-          <label>الحالة</label>
-          <select class="e-status">
-            <option value="مُنجَز">مُنجَز</option>
-            <option value="جارٍ" selected>جارٍ</option>
-            <option value="معلّق">معلّق</option>
-          </select>
-        </div>
-      </div>
-    </div>`;
-  // fill data if editing
-  if(data.topic) div.querySelector('.e-topic').value = data.topic;
-  if(data.event) div.querySelector('.e-event').value = data.event;
-  if(data.action) div.querySelector('.e-action').value = data.action;
-  if(data.priority) div.querySelector('.e-priority').value = data.priority;
-  if(data.status) div.querySelector('.e-status').value = data.status;
-  document.getElementById('entries-list').appendChild(div);
-  onFieldChange();
+// اسم الحاكم تلقائياً
+if(__me && __me.name) document.getElementById('f-hakem').value = __me.name;
+
+function getWeekNum(){
+  var d=new Date(), s=new Date(d.getFullYear(),0,1);
+  return Math.ceil(((d-s)/86400000+s.getDay()+1)/7);
 }
 
-function removeEntry(id){
-  const el = document.getElementById(id);
-  if(el){ el.style.opacity='0'; el.style.transform='scale(.95)'; el.style.transition='.2s'; setTimeout(()=>el.remove(),200); }
-  onFieldChange();
+// ── البنود ────────────────────────────────────────────────────────
+var topicOpts = cfg.topicList.map(function(t){
+  return '<option value="'+t+'">'+t+'</option>';
+}).join('');
+
+function addEntry(data){
+  data = data || {};
+  ec++;
+  var n  = ec;
+  var id = 'ec'+n;
+  var d  = document.createElement('div');
+  d.className='ecard'; d.id=id;
+  d.innerHTML=
+    '<div class="enum">'+n+'</div>'+
+    '<button class="edel" onclick="delEntry(\''+id+'\')">\xd7</button>'+
+    '<div class="ebody">'+
+      '<div class="efld"><label>الموضوع</label>'+
+        '<select class="et"><option value="">اختر...</option>'+topicOpts+'</select></div>'+
+      '<div class="efld"><label>الحالة / الحدث <span class="req">*</span></label>'+
+        '<textarea class="ee" rows="2" placeholder="اكتب الحالة أو الحدث..."></textarea></div>'+
+      '<div class="efld"><label>الإجراء المتخذ <span class="req">*</span></label>'+
+        '<textarea class="ea" rows="2" placeholder="اكتب الإجراء المتخذ..."></textarea></div>'+
+      '<div class="erow">'+
+        '<div class="efld"><label>الأولوية</label>'+
+          '<select class="ep">'+
+            '<option value="عادية">عادية</option>'+
+            '<option value="متوسطة" selected>متوسطة</option>'+
+            '<option value="عالية">عالية</option>'+
+          '</select></div>'+
+        '<div class="efld"><label>الحالة</label>'+
+          '<select class="es">'+
+            '<option value="مُنجَز">مُنجَز</option>'+
+            '<option value="جارٍ" selected>جارٍ</option>'+
+            '<option value="معلّق">معلّق</option>'+
+          '</select></div>'+
+      '</div>'+
+    '</div>';
+  if(data.topic)    d.querySelector('.et').value = data.topic;
+  if(data.event)    d.querySelector('.ee').value = data.event;
+  if(data.action)   d.querySelector('.ea').value = data.action;
+  if(data.priority) d.querySelector('.ep').value = data.priority;
+  if(data.status)   d.querySelector('.es').value = data.status;
+  document.getElementById('entries').appendChild(d);
+  onChg();
 }
 
-function onFieldChange(){
-  const filled = document.getElementById('f-liwa').value && document.getElementById('f-hakem').value && document.getElementById('f-week').value;
-  const entryCount = document.querySelectorAll('.entry-card').length;
-  const pct = filled ? (entryCount>0 ? 100 : 65) : 30;
-  document.getElementById('prog').style.width = pct+'%';
+function delEntry(id){
+  var el=document.getElementById(id);
+  if(el){el.style.cssText='transition:.2s;opacity:0;transform:scale(.95)';setTimeout(function(){el.remove();},200);}
+  onChg();
+}
+
+function onChg(){
+  var ok = document.getElementById('f-liwa').value && document.getElementById('f-week').value;
+  var cnt= document.querySelectorAll('.ecard').length;
+  document.getElementById('prog').style.width=(ok?(cnt>0?100:65):30)+'%';
 }
 
 function getEntries(){
-  return [...document.querySelectorAll('.entry-card')].map(card=>({
-    topic:   card.querySelector('.e-topic').value,
-    event:   card.querySelector('.e-event').value.trim(),
-    action:  card.querySelector('.e-action').value.trim(),
-    priority:card.querySelector('.e-priority').value,
-    status:  card.querySelector('.e-status').value,
-  })).filter(e=>e.event||e.action);
+  return Array.from(document.querySelectorAll('.ecard')).map(function(c){
+    return {
+      topic:    c.querySelector('.et').value,
+      event:    c.querySelector('.ee').value.trim(),
+      action:   c.querySelector('.ea').value.trim(),
+      priority: c.querySelector('.ep').value,
+      status:   c.querySelector('.es').value
+    };
+  }).filter(function(e){return e.event||e.action;});
 }
 
 function submitForm(){
-  const liwa   = document.getElementById('f-liwa').value;
-  const hakem  = document.getElementById('f-hakem').value.trim();
-  const week   = document.getElementById('f-week').value;
-  const period = document.getElementById('f-period').value.trim();
-  const notes  = document.getElementById('f-notes').value.trim();
-  const entries= getEntries();
-
-  if(!liwa||!hakem||!week){alert('يرجى ملء الحقول المطلوبة: اللواء، الحاكم، رقم الأسبوع');return;}
-  if(entries.length===0){alert('يرجى إضافة بند واحد على الأقل');return;}
-
-  const report = addReport({liwa,hakem,weekLabel:week,period,entries,notes});
-  document.getElementById('success-msg').textContent =
-    `${liwa} — ${week}\nتم حفظ ${entries.length} بند بنجاح`;
-  document.getElementById('success').classList.add('show');
+  var liwa   = document.getElementById('f-liwa').value    || (__me&&__me.liwa)||'';
+  var hakem  = document.getElementById('f-hakem').value.trim();
+  var week   = document.getElementById('f-week').value;
+  var period = document.getElementById('f-period').value.trim();
+  var notes  = document.getElementById('f-notes').value.trim();
+  var entries= getEntries();
+  if(!liwa||!hakem||!week){alert('يرجى ملء: اللواء، الحاكم، رقم الأسبوع');return;}
+  if(!entries.length){alert('يرجى إضافة بند واحد على الأقل');return;}
+  addReport({liwa:liwa,hakem:hakem,weekLabel:week,period:period,entries:entries,notes:notes});
+  document.getElementById('ok-msg').textContent=liwa+' — '+week+'\nتم حفظ '+entries.length+' بند';
+  document.getElementById('ok').classList.add('show');
 }
 
 function resetForm(){
-  document.getElementById('success').classList.remove('show');
-  document.getElementById('f-hakem').value='';
+  document.getElementById('ok').classList.remove('show');
   document.getElementById('f-period').value='';
   document.getElementById('f-notes').value='';
-  document.getElementById('entries-list').innerHTML='';
-  entryCount=0;
-  addEntry();
-  onFieldChange();
+  document.getElementById('entries').innerHTML='';
+  ec=0; addEntry(); addEntry(); onChg();
 }
 
-// init
+// ── بدء ──────────────────────────────────────────────────────────
 addEntry();
 addEntry();
+onChg();
 </script>
 </body>
 </html>
